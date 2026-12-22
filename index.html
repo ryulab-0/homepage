@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>류민호 교수 연구실</title>
+<meta name="claude:search" content="A clean academic lab homepage for a management information systems professor's research lab. Visitors read the professor's profile, members, publications, projects, courses, news and contact details. It has a white minimal layout with a top menu, thin rules and one deep blue accent, like a typical university lab website.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f1115);--ink:light-dark(#111,#eceef2);--mute:light-dark(#666,#a2a8b3);
+--ac:light-dark(#1b4fd8,#7ea2ff);--soft:light-dark(#f5f6f8,#171a20);--line:light-dark(#e4e6ea,#262a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;letter-spacing:-.01em}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line)}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em}
+.hd{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px}
+@media(max-width:820px){.hd{grid-template-columns:minmax(0,1fr)}}
+.hd>h2{font-size:28px;font-weight:700}
+.hd>h2 small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:6px;letter-spacing:0}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:24px;height:64px}
+.logo{font-weight:700;font-size:17px;text-decoration:none;flex:none}
+.logo span{color:var(--mute);font-weight:500;margin-left:6px;font-size:14px}
+nav{display:flex;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:15px;color:var(--mute);padding:10px 12px}
+nav a:hover,nav a:focus-visible{color:var(--ink);outline:none}
+@media(max-width:820px){header .w{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}nav{width:100%;margin:0 -12px}}
+
+.hero{border:0;padding:clamp(64px,10vw,128px) 0 clamp(48px,7vw,88px)}
+.eb{color:var(--ac);font-weight:600;font-size:15px;margin:0 0 18px}
+.hero h1{font-size:clamp(36px,5vw,52px);font-weight:800}
+.hero h1 em{font-style:normal;display:block;color:var(--mute);font-weight:500;font-size:.5em;margin-top:14px;letter-spacing:0}
+.hero p.l{font-size:18px;color:var(--mute);margin:24px 0 0;max-width:46ch}
+
+.prof{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:640px){.prof{grid-template-columns:minmax(0,1fr)}}
+.photo{aspect-ratio:3/4;width:100%;max-width:220px;object-fit:cover;border-radius:6px;background:var(--soft);display:block}
+.bio{font-size:17px;margin:0 0 28px;max-width:62ch}
+.nm{font-size:30px;font-weight:700}
+.nm span{font-size:18px;color:var(--mute);font-weight:500;margin-left:8px}
+.pos{color:var(--mute);margin:6px 0 24px}
+dl.info{display:grid;grid-template-columns:96px minmax(0,1fr);margin:0;border-top:1px solid var(--ink)}
+dl.info dt,dl.info dd{padding:11px 0;border-bottom:1px solid var(--line);margin:0}
+dl.info dt{color:var(--mute);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-size:15px;font-weight:500}
+.links a:hover,.links a:focus-visible{border-color:var(--ac);color:var(--ac);outline:none}
+.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px;margin-top:48px}
+.cv h3{font-size:16px;margin-bottom:10px}
+.cv ul{list-style:none;margin:0;padding:0}
+.cv li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cv b{color:var(--ac);font-weight:600;margin-right:8px}
+
+
+.empty{border:1px dashed var(--line);border-radius:8px;padding:28px 24px;color:var(--mute);font-size:15px}
+.grp h3{font-size:16px;margin:0 0 10px}
+.grp+.grp{margin-top:28px}
+
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.bar button,.bar input{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 16px}
+.bar button{cursor:pointer;font-size:15px}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar input{flex:1 1 220px}
+.bar :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:28px}
+.stats div{padding:16px 0}
+.stats b{display:block;font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.1;color:var(--ac)}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar select{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 12px}
+.cnt{font-size:14px;color:var(--mute);margin:0 0 8px}
+.yg{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;border-top:1px solid var(--ink)}
+.yg h3{font-size:18px;color:var(--ac);padding-top:16px}
+@media(max-width:520px){.yg{grid-template-columns:minmax(0,1fr);gap:0}}
+ol.pubs{list-style:none;margin:0;padding:0}
+ol.pubs li{padding:16px 0;border-bottom:1px solid var(--line)}
+ol.pubs li:last-child{border:0}
+ol.pubs .t{font-weight:600}
+ol.pubs .t a{text-decoration:none}ol.pubs .t a:hover{color:var(--ac);text-decoration:underline}
+ol.pubs .a{font-size:15px;margin-top:2px}
+ol.pubs .a u{text-decoration:none;font-weight:600}
+ol.pubs .m,.proj .m{color:var(--mute);font-size:14px;margin-top:4px}
+.tag.j{color:var(--ac);border-color:var(--ac)}
+.pub{color:var(--ac)}
+ul.proj{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+ul.proj li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+@media(max-width:520px){ul.proj li{grid-template-columns:minmax(0,1fr);gap:4px}}
+ul.proj .d{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+ul.proj em{display:inline-block;font-style:normal;font-size:12px;font-weight:600;color:#fff;background:var(--ac);border-radius:4px;padding:0 6px;margin-left:6px}
+ul.proj .t{font-weight:600}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:4px;padding:0 7px;margin-right:6px}
+
+ul.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+ul.rows li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+ul.rows .d{color:var(--mute);font-variant-numeric:tabular-nums}
+
+.contact{background:var(--soft)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.cg div{border-top:1px solid var(--ink);padding-top:12px}
+.cg span{display:block;color:var(--mute);font-size:14px;margin-bottom:4px}
+.cg b{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+
+footer{padding:28px 0;font-size:14px;color:var(--mute)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <a class="logo" href="#top">류민호 교수 연구실<span>Dong-A Univ. MIS</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#professor">Professor</a><a href="#members">Members</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#teaching">Teaching</a><a href="#news">News</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="소개">
+  <div class="w">
+    <div>
+      <p class="eb">동아대학교 경영정보학과</p>
+      <h1>류민호 교수 연구실</h1>
+    </div>
+  </div>
+</section>
+
+<section id="professor">
+  <div class="w hd">
+    <h2>Professor<small>지도교수</small></h2>
+    <div>
+      <div class="prof">
+        <img class="photo" src="photo.jpg" alt="류민호 교수" width="485" height="656">
+        <div>
+          <div class="nm">류민호<span>Min Ho Ryu</span></div>
+          <div class="pos">동아대학교 경영정보학과 교수</div>
+          <p class="bio empty">소개글이 들어갈 자리</p>
+          <dl class="info">
+            <dt>전공분야</dt><dd>기술경영</dd>
+            <dt>연구분야</dt><dd>디지털 플랫폼, 인터넷 정책</dd>
+            <dt>담당과목</dt><dd>빅데이터 분석, 텍스트 분석</dd>
+            <dt>연구실</dt><dd>B04(B)-1310</dd>
+            <dt>전화</dt><dd>051-200-7476</dd>
+            <dt>이메일</dt><dd>ryumh12@dau.ac.kr</dd>
+          </dl>
+          <div class="links">
+            <a href="mailto:ryumh12@dau.ac.kr">이메일 보내기</a>
+            <a href="http://web.donga.ac.kr/ryumh12/" target="_blank" rel="noopener">교수 개인 홈페이지</a>
+          </div>
+        </div>
+      </div>
+      <div class="cv">
+        <div><h3>학력</h3><ul><li><b>Ph.D.</b>KAIST 기술경영</li><li><b>M.S.</b>KAIST 기술경영</li></ul></div>
+        <div><h3>경력</h3><ul><li><b>2019–</b>동아대학교 경영정보학과</li><li>호서대학교 기술경영대학원</li><li><b>2012–2014</b>미시간주립대 Quello Center 박사후 연구원</li><li><b>2008–2017</b>네이버 인터넷산업연구실 실장</li></ul></div>
+        <div><h3>수상 및 활동</h3><ul><li><b>2022</b>국무총리 표창</li><li><b>2019</b>문화체육관광부 제4기 여론집중도조사위원회 위원</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="members">
+  <div class="w hd">
+    <h2>Members<small>구성원</small></h2>
+    <div>
+      <div class="grp"><h3>재학생</h3><div class="empty">박사과정, 석사과정, 학부연구생 명단이 들어갈 자리입니다.</div></div>
+      <div class="grp"><h3>졸업생</h3><div class="empty">졸업생과 현재 소속이 들어갈 자리입니다.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="w hd">
+    <h2>Publications<small>연구 실적</small></h2>
+    <div>
+      <div class="stats" id="stats"></div>
+      <div class="bar" role="group" aria-label="연구 실적 분류와 검색">
+        <button id="f-all" data-f="all" aria-pressed="true">전체</button>
+        <button id="f-j" data-f="j" aria-pressed="false">학술지 논문</button>
+        <button id="f-c" data-f="c" aria-pressed="false">학술대회 발표</button>
+        <button id="f-b" data-f="b" aria-pressed="false">저서</button>
+        <select id="yr" aria-label="연도"><option value="">전체 연도</option></select>
+        <input id="q" type="search" placeholder="제목, 저자, 학술지로 검색" aria-label="연구 실적 검색">
+      </div>
+      <p class="cnt" id="cnt"></p>
+      <div id="pubs"></div>
+      <p class="note" id="none" hidden>검색 결과가 없습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="w hd">
+    <h2>Projects<small>연구 과제</small></h2>
+    <div>
+      <p class="cnt" id="pcnt"></p>
+      <ul class="proj" id="proj"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="w hd">
+    <h2>Teaching<small>강의</small></h2>
+    <ul class="rows">
+      <li><span class="d">강의</span><span>빅데이터 분석</span></li>
+      <li><span class="d">강의</span><span>텍스트 분석</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="news">
+  <div class="w hd">
+    <h2>News<small>소식</small></h2>
+    <ul class="rows">
+      <li><span class="d">2022.05</span><span>류민호 교수, 국무총리 표창 수상</span></li>
+      <li><span class="d">2019.05</span><span>류민호 교수, 문화체육관광부 제4기 여론집중도조사위원회 위원 위촉</span></li>
+      <li><span class="d">2019.03</span><span>류민호 교수, 동아대학교 경영정보학과 부임</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="w hd">
+    <h2>Contact<small>오시는 길</small></h2>
+    <div class="cg">
+      <div><span>연구실</span><b>B04(B)-1310</b></div>
+      <div><span>전화</span><b>051-200-7476</b></div>
+      <div><span>이메일</span><b>ryumh12@dau.ac.kr</b></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <span>© 2026 류민호 교수 연구실 · 동아대학교 경영정보학과</span>
+    <span>Dong-A University, Dept. of Management Information Systems</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+{
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const B=[{t:'인터넷 생태계 진단'},{t:'컴퓨테이셔널 저널리즘과 뉴스룸 트랜스포메이션'},{t:'데이터 경제에서 ICT 정책'}];
+  const all=[
+    ...J.map(o=>({k:'j',y:o.y,t:o.t,a:o.a,m:o.v,r:o.r,doi:o.doi})),
+    ...C.map(o=>({k:'c',y:o.y,d:o.d,t:o.t,a:o.a,m:o.c+' · '+o.p,j:o.j})),
+    ...B.map(o=>({k:'b',y:0,t:o.t,a:'',m:''}))
+  ];
+  const lab={j:'학술지',c:'학술대회',b:'저서'};
+  const $=id=>document.getElementById(id);
+  $('stats').innerHTML=[['학술지 논문',J.length],['학술대회 발표',C.length],['저서',B.length],['연구 과제',P.length]].map(([l,n])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+  [...new Set(all.filter(o=>o.y).map(o=>o.y))].sort((a,b)=>b-a).forEach(y=>$('yr').insertAdjacentHTML('beforeend',`<option value="${y}">${y}</option>`));
+  const hl=a=>esc(a).replace(/(류민호|Ryu, M\. ?H?\.?|Ryu, M\.)/g,'<u>$1</u>');
+  let f='all',rows=[];
+  const item=o=>`<li><div class="t">${o.doi?`<a href="${esc(o.doi)}" target="_blank" rel="noopener">${esc(o.t)}</a>`:esc(o.t)}</div>`+
+    (o.a?`<div class="a">${hl(o.a)}</div>`:'')+
+    `<div class="m"><span class="tag ${o.k}">${lab[o.k]}</span>${o.r?`<span class="tag">${esc(o.r)}</span>`:''}${o.d?esc(o.d)+' · ':''}${esc(o.m)}${o.j?` <span class="pub">→ ${esc(o.j)} 게재</span>`:''}</div></li>`;
+  const run=()=>{
+    const s=$('q').value.trim().toLowerCase(),yy=+$('yr').value||0;
+    rows=all.filter(o=>(f==='all'||o.k===f)&&(!yy||o.y===yy)&&(o.t+o.a+o.m).toLowerCase().includes(s));
+    rows.sort((a,b)=>b.y-a.y||(a.k<b.k?1:-1));
+    const g={};rows.forEach(o=>(g[o.y]??=[]).push(o));
+    const ks=Object.keys(g).map(Number).sort((a,b)=>b-a).sort((a,b)=>(a===0)-(b===0));
+    $('pubs').innerHTML=ks.map(y=>`<div class="yg"><h3>${y||'저서'}</h3><ol class="pubs">${g[y].map(item).join('')}</ol></div>`).join('');
+    $('cnt').textContent=`${rows.length}건`;
+    $('none').hidden=rows.length>0;
+  };
+  document.querySelectorAll('.bar button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));run()}));
+  $('q').addEventListener('input',run);$('yr').addEventListener('change',run);
+  run();
+  const now=new Date(),cur=`${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}`;
+  const ps=[...P].sort((a,b)=>b.e.localeCompare(a.e)||b.s.localeCompare(a.s));
+  $('pcnt').textContent=`${ps.length}건 · 모두 연구책임자로 수행`;
+  $('proj').innerHTML=ps.map(p=>`<li><span class="d">${esc(p.s)} – ${esc(p.e)}${p.e>=cur?'<em>진행 중</em>':''}</span><div><div class="t">${esc(p.t)}${p.n?` <span class="tag">${esc(p.n)}</span>`:''}</div><div class="m">${esc(p.f)}</div></div></li>`).join('');
+  addEventListener('claude:export',e=>e.detail.setRows('#pubs',rows.map(o=>({구분:lab[o.k],연도:o.y||'',제목:o.t,저자:o.a,게재:o.m,역할:o.r||'',DOI:o.doi||''}))));
+}
+</script>
+</body>
+</html>
